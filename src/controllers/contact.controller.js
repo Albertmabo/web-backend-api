@@ -1,5 +1,6 @@
 import Contact from "../models/contact.js";
 import asyncErrorHandler from "../utils/asyncErrorHandler.js";
+import CustomError from "../utils/CustomError.js"
 
 const createContact = asyncErrorHandler(async (req, res) => {
   const contact = await Contact.create(req.body);
@@ -24,12 +25,13 @@ const getContact = asyncErrorHandler(async (req, res) => {
   });
 });
 
-const getSingleContact = asyncErrorHandler(async (req, res) => {
+const getSingleContact = asyncErrorHandler(async (req, res, next) => {
   const { id: contactId } = req.params;
   const contact = await Contact.findById(contactId);
 
   if (!contact) {
-    console.log("error");
+    const error = new CustomError("Requested resource not found", 404);
+    next(error)
   }
 
   res.status(200).json({
@@ -39,12 +41,13 @@ const getSingleContact = asyncErrorHandler(async (req, res) => {
   });
 });
 
-const updateContact = asyncErrorHandler(async (req, res) => {
+const updateContact = asyncErrorHandler(async (req, res, next) => {
   const { id: contactId } = req.params;
 
   const contactDetail = await Contact.findById(contactId);
   if (!contactDetail) {
-    console.log("error");
+    const error = new CustomError("Requested resource not found", 404);
+    next(error);
   }
 
   const contact = await Contact.findOneAndUpdate({ _id: contactId }, req.body, {
@@ -63,7 +66,8 @@ const deteteContact = asyncErrorHandler(async (req, res) => {
 
   const contactDetail = await Contact.findById(contactId);
   if (!contactDetail) {
-    console.log("error");
+    const error = new CustomError("Requested resource not found", 404)
+    next(error)
   }
 
   await Contact.findByIdAndDelete(contactId);
