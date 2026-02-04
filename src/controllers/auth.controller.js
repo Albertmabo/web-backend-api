@@ -6,6 +6,7 @@ const signUp = asyncErrorHandler(async (req, res) => {
 
   const user = await User.create(req.body);
 
+
   res.status(201).json({
     success: true,
     message: "User Created successfully",
