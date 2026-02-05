@@ -19,12 +19,12 @@ const bookService = asyncErrorHandler(async (req, res) => {
 // @route   GET /api/v1/booking
 // @access  Admin, User
 
-const getAllClients = asyncErrorHandler(async (req, res) => {
+const getAllBookings = asyncErrorHandler(async (req, res) => {
     const booking = await Booking.find({});
 
     res.status(200).json({
         success: true,
-        message: "client successfully booked",
+        message: "client booking details retrieved successfully",
         meta: {
             total: booking.length,
         },
@@ -36,7 +36,7 @@ const getAllClients = asyncErrorHandler(async (req, res) => {
 // @route   GET /api/v1/booking/:id
 // @access  Admin, User
 
-const getsingleClient = asyncErrorHandler(async (req, res) => {
+const getsingleBooking = asyncErrorHandler(async (req, res) => {
     const { id: clientId } = req.params;
     const booking = await Booking.findById(clientId);
     if (!booking) {
@@ -45,7 +45,7 @@ const getsingleClient = asyncErrorHandler(async (req, res) => {
 
     res.status(200).json({
         success: true,
-        message: "client details retrieved successfully",
+        message: "client booking details retrieved successfully",
         data: booking,
     });
 });
@@ -55,7 +55,7 @@ const getsingleClient = asyncErrorHandler(async (req, res) => {
 // @route   PATCH /api/v1/booking/:id
 // @access  Admin
 
-const updateClient = asyncErrorHandler(async (req, res) => {
+const updateBooking = asyncErrorHandler(async (req, res) => {
     const { id: clientId } = req.params;
     const booking = await Booking.findById(clientId);
     if (!booking) {
@@ -78,7 +78,7 @@ const updateClient = asyncErrorHandler(async (req, res) => {
 // @desc    Delete a booked client
 // @route   DELETE /api/v1/booking/:id
 // @access  Admin
-const deleteClient = asyncErrorHandler(async (req, res) => {
+const deleteBooking = asyncErrorHandler(async (req, res) => {
     const { id: clientId } = req.params;
     const booking = await Booking.findById(clientId);
     if (!booking) {
@@ -93,3 +93,10 @@ const deleteClient = asyncErrorHandler(async (req, res) => {
     });
 });
 
+export {
+    bookService,
+    getAllBookings,
+    getsingleBooking,
+    updateBooking,
+    deleteBooking
+}
