@@ -1,0 +1,95 @@
+import Booking from "../models/booking.js";
+import asyncErrorHandler from "../utils/asyncErrorHandler.js";
+import CustomError from "../utils/CustomError.js";
+
+// @desc    Booking a service
+// @route   POST /api/v1/booking
+// @access  Public
+const bookService = asyncErrorHandler(async (req, res) => {
+    const booking = await Booking.create(req.body);
+
+    res.status(201).json({
+        success: true,
+        message: "client successfully booked",
+        data: booking,
+    });
+});
+
+// @desc    Get all booked client
+// @route   GET /api/v1/booking
+// @access  Admin, User
+
+const getAllClients = asyncErrorHandler(async (req, res) => {
+    const booking = await Booking.find({});
+
+    res.status(200).json({
+        success: true,
+        message: "client successfully booked",
+        meta: {
+            total: booking.length,
+        },
+        data: booking,
+    });
+});
+
+// @desc    Get a single booked client
+// @route   GET /api/v1/booking/:id
+// @access  Admin, User
+
+const getsingleClient = asyncErrorHandler(async (req, res) => {
+    const { id: clientId } = req.params;
+    const booking = await Booking.findById(clientId);
+    if (!booking) {
+        throw new CustomError("Booking not found", 404);
+    }
+
+    res.status(200).json({
+        success: true,
+        message: "client details retrieved successfully",
+        data: booking,
+    });
+});
+
+
+// @desc    Update a booked client
+// @route   PATCH /api/v1/booking/:id
+// @access  Admin
+
+const updateClient = asyncErrorHandler(async (req, res) => {
+    const { id: clientId } = req.params;
+    const booking = await Booking.findById(clientId);
+    if (!booking) {
+        throw new CustomError("Booking not found", 404)
+    }
+    const updateBooking = await Booking.findOneAndUpdate({ _id: clientId }, req.body, {
+        new: true,
+        runValidation: true
+    })
+
+    res.status(200).json({
+        success: true,
+        message: "Booking updated successfully",
+        data: updateBooking
+
+    });
+});
+
+
+// @desc    Delete a booked client
+// @route   DELETE /api/v1/booking/:id
+// @access  Admin
+const deleteClient = asyncErrorHandler(async (req, res) => {
+    const { id: clientId } = req.params;
+    const booking = await Booking.findById(clientId);
+    if (!booking) {
+        throw new CustomError("Booking not found", 404)
+    }
+    await Booking.findByIdAndDelete(clientId);
+
+    res.status(200).json({
+        success: true,
+        message: "Booking deleted successfully",
+
+    });
+});
+

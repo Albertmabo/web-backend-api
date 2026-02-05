@@ -88,5 +88,5 @@ const bookingSchema = new mongoose.Schema(
   },
 );
 
-const booking = mongoose.model("Booking", bookingSchema)
+const Booking = mongoose.model("Booking", bookingSchema)
 export default booking;
