@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
-
+import jwt from "jsonwebtoken";
 const userSchema = new mongoose.Schema({
   firstName: {
     type: String,
@@ -29,6 +29,7 @@ const userSchema = new mongoose.Schema({
 
     type: String,
   },
+  isPasswordChangedAt: Date,
 });
 
 userSchema.pre("save", async function () {
@@ -37,11 +38,18 @@ userSchema.pre("save", async function () {
   this.confirmPassword = undefined;
 });
 
-
-userSchema.methods.passwordMatch = async function(pswd, pawdDb){
+userSchema.methods.passwordMatch = async function (pswd, pawdDb) {
   return await bcrypt.compare(pswd, pawdDb);
+};
 
-}
+userSchema.methods.passwordStatus = function (expTime) {
+  if (this.isPasswordChangedAt) {
+    const passwordChangedTimestamp = this.isPasswordChangedAt.getTime() / 1000;
+    console.log(passwordChangedTimestamp);
+    return passwordChangedTimestamp > expTime;
+  }
+  return false
+};
 
 const User = mongoose.model("User", userSchema);
 export default User;

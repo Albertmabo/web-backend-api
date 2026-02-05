@@ -9,7 +9,9 @@ import {
   deteteContact,
 } from "../controllers/contact.controller.js";
 
-router.route("/").post(createContact).get(getContact);
+import protect from "../middlewares/protect.middleware.js"
+
+router.route("/").post(createContact).get(protect, getContact);
 router.route("/:id").patch(updateContact).delete(deteteContact).get(getSingleContact);
 
 export default router;
