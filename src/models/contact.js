@@ -6,7 +6,7 @@ const contactScheme = new mongoose.Schema({
     trim: true,
     lowercase: true,
     minlength: [3, "Email address must be at least 3 characters"],
-    maxlength: [60, "Email address cannot exceed 60 characters"],
+    maxlength: [60, "Email address cannot exceed 60 charact ers"],
     required: [true, "Must provide the Email address"],
   },
   firstName: {

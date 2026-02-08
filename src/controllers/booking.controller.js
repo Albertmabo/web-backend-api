@@ -2,9 +2,9 @@ import Booking from "../models/booking.js";
 import asyncErrorHandler from "../utils/asyncErrorHandler.js";
 import CustomError from "../utils/CustomError.js";
 
-// @desc    Booking a service
-// @route   POST /api/v1/booking
-// @access  Public
+//@desc    Booking a service
+//@route   POST /api/v1/booking
+//@access  Public
 const bookService = asyncErrorHandler(async (req, res) => {
     const booking = await Booking.create(req.body);
 
@@ -15,9 +15,9 @@ const bookService = asyncErrorHandler(async (req, res) => {
     });
 });
 
-// @desc    Get all booked client
-// @route   GET /api/v1/booking
-// @access  Admin, User
+//@desc    Get all booked client
+//@route   GET /api/v1/booking
+//@access  Admin, User
 
 const getAllBookings = asyncErrorHandler(async (req, res) => {
     const booking = await Booking.find({});
@@ -32,9 +32,9 @@ const getAllBookings = asyncErrorHandler(async (req, res) => {
     });
 });
 
-// @desc    Get a single booked client
-// @route   GET /api/v1/booking/:id
-// @access  Admin, User
+//@desc    Get a single booked client
+//@route   GET /api/v1/booking/:id
+//@access  Admin, User
 
 const getsingleBooking = asyncErrorHandler(async (req, res) => {
     const { id: clientId } = req.params;
@@ -51,8 +51,8 @@ const getsingleBooking = asyncErrorHandler(async (req, res) => {
 });
 
 
-// @desc    Update a booked client
-// @route   PATCH /api/v1/booking/:id
+//@desc    Update a booked client
+//@route   PATCH /api/v1/booking/:id
 // @access  Admin
 
 const updateBooking = asyncErrorHandler(async (req, res) => {
@@ -75,9 +75,9 @@ const updateBooking = asyncErrorHandler(async (req, res) => {
 });
 
 
-// @desc    Delete a booked client
-// @route   DELETE /api/v1/booking/:id
-// @access  Admin
+//@desc    Delete a booked client
+//@route   DELETE /api/v1/booking/:id
+//@access  Admin
 const deleteBooking = asyncErrorHandler(async (req, res) => {
     const { id: clientId } = req.params;
     const booking = await Booking.findById(clientId);
