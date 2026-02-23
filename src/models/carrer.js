@@ -51,9 +51,21 @@ const carrerSchema = new mongoose.Schema({
   },
   applicationReviewed:{
     type: Boolean,
-    default: false
+  },
+  status:{
+    type: String,
+    enum:["Accepted", "Processing", "Rejected", "Hire"],
+    required:[true]
   }
 });
+
+carrerSchema.pre('save', function(){
+  if(this.status != "Accepted") {
+    this.applicationReviewed = true
+  }else{
+     this.applicationReviewed = false
+  }
+})
 
 const Carrer = mongoose.model("Carrer", carrerSchema);
 export default Carrer;

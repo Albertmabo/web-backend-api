@@ -7,6 +7,7 @@ import CustomError from "../utils/CustomError.js";
 //@access  Public
 const createApplicaion = asyncErrorHandler(async (req, res) => {
 
+    console.log(req.body);
     
     const carrer = await Carrer.create(req.body);
 

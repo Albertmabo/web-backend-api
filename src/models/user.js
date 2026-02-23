@@ -61,7 +61,7 @@ userSchema.methods.passwordStatus = function (expTime) {
     console.log(passwordChangedTimestamp);
     return passwordChangedTimestamp > expTime;
   }
-  return false
+  return false;
 };
 
 const User = mongoose.model("User", userSchema);

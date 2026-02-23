@@ -18,6 +18,8 @@ const signUp = asyncErrorHandler(async (req, res) => {
     },
   );
 
+  user.password = undefined;
+
   res.status(201).json({
     success: true,
     message: "User Created successfully",

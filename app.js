@@ -8,6 +8,7 @@ import authRoute from "./src/routes/auth.routes.js";
 import bookingRoute from "./src/routes/booking.routes.js"
 import carrerRoute from "./src/routes/carrer.routes.js"
 import globalErrorHandler from "./src/middlewares/globalErrorHandler.middleware.js"
+import notFound from "./src/middlewares/notFound.middleware.js"
 
 app.use(express.json())
 if (process.env.NODE_ENV === "development") {
@@ -18,6 +19,8 @@ app.use("/api/v1/user", authRoute);
 app.use("/api/v1/booking", bookingRoute);
 app.use("/api/v1/carrer", carrerRoute);
 
+app.use(notFound)
 app.use(globalErrorHandler);
+
 
 export default app;
