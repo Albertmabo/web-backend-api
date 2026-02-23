@@ -20,7 +20,6 @@ const bookingSchema = new mongoose.Schema(
         type: String,
         trim: true,
         lowercase: true,
-        maxlength: [60, "Email address must be greater than 3 characters"],
         required: [true, "Must provide the Email address"],
       },
       customerContactNo: {
@@ -46,12 +45,11 @@ const bookingSchema = new mongoose.Schema(
           "Canada",
           "Australia",
           "United Kingdom",
-          "Other",
+          "Other"
         ],
       },
       organizationContactNo: {
         type: String,
-        required: [true, "Please provie your contact organization number"],
         maxlength: [15, "Contact number cannot be grater then 15 chracter"],
         minlength: [6, "Contact number cannot be less then 5 charcter"],
       },
@@ -64,7 +62,7 @@ const bookingSchema = new mongoose.Schema(
         "cloud_services",
         "ai_solutions",
         "it_consulting",
-        "data_analytics",
+        "data_analytics"
       ],
       required: [true, "Must provie service"],
     },
