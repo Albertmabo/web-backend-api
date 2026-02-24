@@ -4,9 +4,14 @@ import CustomError from "../utils/CustomError.js";
 import signToken from "../utils/signToken.js";
 import jwt from "jsonwebtoken";
 import signUpUserInputValidation from "../validations/signUpUser.validation.js";
+import logInUserInputValidation from "../validations/logInUsers.validation.js";
+
+//@desc    Sigh-up users
+//@route   POST /api/v1/user/signup
+//@access  public
 
 const signUp = asyncErrorHandler(async (req, res) => {
-  // input validaton 
+  // input validaton
   const { error, value } = signUpUserInputValidation.validate(req.body, {
     abortEarly: true,
   });
@@ -34,8 +39,17 @@ const signUp = asyncErrorHandler(async (req, res) => {
   });
 });
 
+//@desc    Login users
+//@route   POST /api/v1/user/login
+//@access  public
+
 const logIn = asyncErrorHandler(async (req, res) => {
-  const { email, password } = req.body;
+  // validation
+  const { error, value } = logInUserInputValidation.validate(req.body, {
+    abortEarly: true,
+  });
+
+  const { email, password } = value;
   const user = await User.findOne({ email }).select("+password");
 
   if (!user) {
