@@ -3,9 +3,15 @@ import asyncErrorHandler from "../utils/asyncErrorHandler.js";
 import CustomError from "../utils/CustomError.js";
 import signToken from "../utils/signToken.js";
 import jwt from "jsonwebtoken";
+import signUpUserInputValidation from "../validations/signUpUser.validation.js";
 
 const signUp = asyncErrorHandler(async (req, res) => {
-  const user = await User.create(req.body);
+  // input validaton 
+  const { error, value } = signUpUserInputValidation.validate(req.body, {
+    abortEarly: true,
+  });
+
+  const user = await User.create(value);
 
   const token = jwt.sign(
     {
